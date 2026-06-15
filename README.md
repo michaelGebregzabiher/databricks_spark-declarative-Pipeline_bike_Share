@@ -1,32 +1,15 @@
 # databricks_spark-declarative-Pipeline_bike_Share
 ## Git-Integration
+Technische Ziel ist es: der Code von Anfang an versioniert und könnte man ihn über GitHub verwalten
 
-Perfekt! Um Ihr Databricks-Projekt auf GitHub zu teilen, folgen Sie diesem Workflow:
+**Das Projekt: Zu lösendes Problem:**
+Ein Fahrradverleihunternehmen erfasst täglich Millionen von Mietvorgängen – die Abholung und Rückgabe von Fahrrädern an Hunderten von Stationen –, doch diese Daten sind unvollständig; sie enthalten doppelte Fahrten und fehlende Stations-IDs. Mein Ziel ist es, eine zuverlässige Pipeline zu entwickeln, die Rohdaten in verlässliche Analysedaten umwandelt. Dies ermöglicht es mir, Fragen zu beantworten wie: Wie viele Fahrten absolviert jedes Fahrrad pro Tag? Welchen Umsatz erzielt jedes Fahrrad? Und an welchen Stationen beginnen und enden die Fahrten der einzelnen Fahrräder?
 
-**Ziel ist es: der Code von Anfang an versioniert und Sie können ihn über GitHub verwalten**
+**Projektziel?**
+Entwicklung einer vollständigen, deklarativen Spark-Pipeline, die Rohdaten aus der Quelle einliest, zu sauberen, strukturierten Tabellen aufbereitet und zu geschäftsrelevanten Analyseergebnissen aggregiert.
 
-### Schritt-für-Schritt Anleitung:
-
-1. **GitHub Repository erstellen** (auf GitHub.com)
-   * Gehen Sie zu github.com und erstellen Sie ein neues Repository
-   * Name z.B.: `bike-share-pipeline` oder `databricks-sdp-demo`
-   * Kopieren Sie die Repository-URL (z.B. `https://github.com/IhrUsername/bike-share-pipeline.git`)
-
-2. **Databricks mit GitHub verbinden**
-   * Gehen Sie zu Ihren [Databricks User Settings → Linked Accounts](https://accounts.cloud.databricks.com/settings/user/linked-accounts)
-   * Verknüpfen Sie Ihren GitHub-Account mit Databricks
-
-3. **Repository in Databricks klonen**
-
-Ich kann das Repository für Sie klonen. Sie brauchen nur:
-   * Die GitHub Repository-URL
-   * Den gewünschten Pfad in Databricks (z.B. `/Users/michaelghagos@gmail.com/bike-share-pipeline`)
-
-4. **Ihre Dateien ins Repo kopieren**
-   * Kopieren Sie Ihre Pipeline-Dateien aus dem aktuellen Ordner ins geklonte Repo
-   * Die Dateien: `bronze_bike_events_mike.sql` und andere Transformationen
-
-5. **Committen und Pushen**
-   * Commit mit aussagekräftiger Message
-   * Push zu GitHub
-
+Unter der Annahme, dass die CSV-Datei kontinuierlich von der Quelle hochgeladen wird:
+Schritte
+-- Einrichtung der Umgebung: Standardspeicherort für Daten-Assets vs. (Katalog & Schema) im Konfigurationsbereich
+  Standardspeicherort für Daten-Assets (oberer Bereich): Standard-Katalog: `mycatalog`, Standard-Schema: `myschema`. Dies sind Einstellungen auf Pipeline-Ebene, die der Pipeline-Engine mitteilen, wo meine Datensätze       veröffentlicht werden sollen.Diese definieren den Metadaten-Namensraum, in dem meine Tabellen registriert und abfragbar gemacht werden. Beispiel: `catalog=main`, `schema=bronze` → Tabellen erscheinen als `main.bronze.my_table`.Hier erscheint die Tabelle im Unity Catalog für Abfragen, Governance und Auffindbarkeit.
+-- Schreiben einer Python-Datei, die die deklarative Spark-Pipeline definiert.
